@@ -736,6 +736,69 @@ function get_pages_tree_sitemap($id, $array_path, $seo, $href, $depth, $show_pag
  * print html ul li list
  *
  * @param int $parent_id
+ * @param int $id
+ * @param $array_path
+ * @param bool $a
+ * @param bool $a_add_class
+ * @param $seo true/false use seo links
+ * @param $href
+ * @param bool $open
+ * @param $depth
+ * @param $show_pages_id
+ */
+function get_pages_tree_sitemap_mobile($id, $array_path, $seo, $href, $depth, $show_pages_id, $parent_id = 0, $a = true, $a_add_class = false, $open = true)
+{
+
+    $pages = new Pages();
+    $rows = $pages->getPagesTreePublished($parent_id);
+    if (count($rows)) {
+        echo str_repeat("\t", $depth);
+        echo "<ul id=\"mobile-menu\">\n";
+
+        foreach ($rows as $row) {
+            $class = "";
+            if (($row['pages_id'] == $id) && ($row['parent'] == 0)) {
+            }
+
+            echo str_repeat("\t", $depth);
+            echo '<li>';
+            if ($a) {
+
+                if (strlen($row['pages_id_link'] ?? '') > 0 && $seo == 1) {
+                    echo '<a href="' . CMS_PROTOCOL . $_SESSION['site_domain'] . '/pages/' . $row['pages_id_link'] . '">';
+                } else {
+                    echo '<a href="' . $href . '?id=' . $row['pages_id'] . '">';
+                }
+                echo $row['title'];
+                echo '</a>';
+            } else {
+                echo $row['title'];
+            }
+
+            // use recursion
+            if ($open) {
+                get_pages_tree_sitemap_mobile($id, $array_path, $seo, $href, $depth + 1, $show_pages_id, $row['pages_id'], $a, $a_add_class, $open);
+            } else {
+
+                // open nodes from breadcrumb path
+                if (in_array($row['pages_id'], $array_path)) {
+                    // get_pages_tree_sitemap($row['pages_id'], $id, $array_path, $a, $a_add_class, $seo, $href, $open, $depth + 1, $show_pages_id);
+                    get_pages_tree_sitemap_mobile($id, $array_path, $seo, $href, $depth + 1, $show_pages_id, $row['pages_id'], $a, $a_add_class, $open);
+                }
+            }
+            echo "</li>\n";
+        }
+        echo str_repeat("\t", $depth);
+        echo "</ul>\n";
+    }
+}
+
+
+
+/**
+ * print html ul li list
+ *
+ * @param int $parent_id
  * @param $id
  * @param $array_path
  * @param $seo
@@ -2529,19 +2592,20 @@ function print_grid($arr, $area)
 }
 
 
+
+
 function print_mobile_menu($pages, $id, $seo, $href) 
 {       
-    // if ($_SESSION['layoutType'] == "mobile") {
-        echo '<div id="wrapper-mobile-site-navigation">';
-            echo '<div class="mobile-buttons"></div><div class="menu-button"></div>';               
-                echo '<nav id="site-navigation-mobile">';
-                $seo = $_SESSION['site_seo_url'] == 1 ? 1 : 0;
-                $open = true;
-                $parent_id = 0;
-                // get_pages_tree_sitemap($id, $array_path, $seo, $href, $depth, $show_pages_id, $parent_id = 0, $a = true, $a_add_class = false, $open = true)
-                get_pages_tree_sitemap($id, $path=get_breadcrumb_path_array($id), $seo, $href, $depth=0, $show_pages_id = false, $parent_id, $a=true, $a_add_class=false, $open);
-        echo '</div>';
-    //}
+    echo '<div id="wrapper-mobile-site-navigation">';
+        echo  '<button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">';
+        echo '<span class="menu-icon"></span>';
+        echo '</button>';
+        echo '<nav id="site-navigation-mobile">';
+        $seo = $_SESSION['site_seo_url'] == 1 ? 1 : 0;
+        $open = true;
+        $parent_id = 0;
+        get_pages_tree_sitemap_mobile($id, $path=get_breadcrumb_path_array($id), $seo=false, $href, $depth=1, $show_pages_id = true, $parent_id=0, $a=true, $a_add_class='', $open=true);
+    echo '</div>';
 }
 
 
@@ -2759,7 +2823,7 @@ function parse_code($pages, $dtz, $code)
 function aboutCookies($languages) {
     $str = '<div id="about-cookies" class="hidden">';
     $str .= translate("This website uses cookies to enable easier navigation and to provide functionality. Read more: ", "site_cookie", $languages);
-    $str .= '<p><a href="'.$_SESSION['site_about_cookies_url'].'">'.translate("Cookies and how data is stored", "site_cookie_read_more", $languages).'</a> ';
+    // $str .= '<p><a href="'.$_SESSION['site_about_cookies_url'].'">'.translate("Cookies and how data is stored", "site_cookie_read_more", $languages).'</a> ';
     $str .= '<button id="btn_about_cookies">'.translate("Got it. ", "site_cookie_got_it", $languages).'</button></p>';
     $str .= '</div>';
     if ($_SESSION['accept_cookies'] == true) {

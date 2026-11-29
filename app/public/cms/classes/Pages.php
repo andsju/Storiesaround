@@ -1251,6 +1251,28 @@ class Pages extends Database
         return $rows;
     }
 
+    /**
+     *
+     * @return array
+     */
+    public function getPagesTreePublishedAll()
+    {
+
+        $sql = "SELECT pages_id, parent_id, parent, access, title, pages_id_link 
+		FROM pages
+		WHERE pages_id > 0
+		AND (SELECT NOW() BETWEEN utc_start_publish AND utc_end_publish
+		OR NOW() > utc_start_publish AND utc_end_publish IS NULL)";
+        if (!isset($_SESSION['users_id'])) {
+            $sql .= " AND access = 2";
+        }
+        $sql .= " ORDER BY position asc";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+        $rows = $stmt->fetchALL(PDO::FETCH_ASSOC);
+        return $rows;
+    }
 
     /**
      * @param int $parent_id

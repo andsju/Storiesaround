@@ -177,26 +177,32 @@ a#site-name-link div {
 a#site-name-link:hover {
     text-decoration: none;
 }
+
 #site-navigation-header ul {
     margin: 0 auto;
     padding: 0;
     list-style: none
 }
 #site-navigation-header ul li {
-    float: left;
-    margin: 0 0 0 0.75rem;
-    border-right: 1px solid black;
+    background-color: #fff;
+    padding: .5rem
 }
-#site-navigation-header ul li:hover {
-    background-color: lightblue
-}
+
 #site-navigation-header ul li a {
-    display: block;
-    padding: 0 1.25rem;
-    font-size: 1rem;
-    color: black;
-    text-decoration: none
+    color: #000;
 }
+#site-navigation-header ul .ui-state-active {
+    border: 1px solid #fff;
+}
+#menu a.ui-menu-item-wrapper.ui-state-active {
+    background: initial;
+    background-color: #fff;
+    border: 1px solid #fff;
+}
+
+
+
+
 div#site-navigation-cms span.cms-link {
     display: none;
 }
@@ -781,26 +787,70 @@ abbr.timeago {
 }
 
 
-/* navigation-root, horizontal
- -------------------------*/
-div#site-navigation-root {
-    padding: 0.25rem 0;
-    margin-bottom: 0.75rem;
+/* navigation-root, horizontal top menu */
+div#site-navigation-root #menu {
+    width: auto;
+    border-radius: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 0;
 }
-ul#navigation-root a:hover {}
-ul#navigation-root li.node-open a {
-    background: #FFF;
-    color: #000;
+
+div#site-navigation-root #menu > li {
+    width: auto;
+    position: relative;
+    white-space: nowrap;
 }
-ul#navigation-root li:last-child {
-    border-right: 0
+
+/* topmenu submenu */
+div#site-navigation-root #menu ul {
+    width: 200px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
 }
+
+div#site-navigation-root #menu ul li {
+    width: 100%;
+}
+
+/* first lvl */
+div#site-navigation-root #menu.ui-menu > .ui-menu-item {
+    display: inline-block;
+    width: auto;
+}
+
+div#site-navigation-root #menu .ui-menu {
+    display: block;
+    flex-direction: column;
+}
+
+div#site-navigation-root #menu .ui-menu .ui-menu-item {
+    display: block;
+    width: 100%;
+}
+
+
+div#site-navigation-root #menu.ui-menu {
+    background-color: #fff;
+}
+
+
+
+div#site-navigation-root .ui-widget-content, div#site-navigation-root .ui-widget.ui-widget-content, div#site-navigation-root ul.ui-menu {
+    border: 0 !important;
+}
+
 
 /* navigation, vertical
  -------------------------*/
-#nav-site-navigation-vertical {
+div#site-navigation-root #nav-site-navigation-vertical {
     margin: 0 0 2.5rem 0
 }
+
+
+
 
 .border {
     border: 1px solid grey
@@ -1130,7 +1180,8 @@ meta tag width=device-width,initial-scale=1.0
         padding: 0 10px
     }
     div#site-navigation-cms {
-        display: none;
+        /* display: none; */
+        padding: .5rem
     }
 
 
@@ -1140,7 +1191,7 @@ meta tag width=device-width,initial-scale=1.0
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
     header#site-header {
-        margin-top: 50px;
+        margin-top: 20px;
         height: 100%
     }
     #site-header-image {
@@ -1345,6 +1396,10 @@ meta tag width=device-width,initial-scale=1.0
 
     /* footer 
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+    #about-cookies {
+        padding: 1rem
+    }
 }
 
 
@@ -1383,7 +1438,7 @@ meta tag width=device-width,initial-scale=1.0
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
     header#site-header {
-        margin-top: 50px;
+        margin-top: 20px;
         height: 100%
     }
 
@@ -1501,6 +1556,89 @@ meta tag width=device-width,initial-scale=1.0
     /* footer 
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
+}
+
+/* <= 767px 
+Mobil menu */
+
+@media (max-width: 767px) {
+
+    #menu-toggle {
+        padding: 1rem .5rem;
+        cursor: pointer;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;        
+    }
+
+    /* Hamburgersymbol */
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        display: block;
+        width: 1.25rem;
+        height: 3px;
+        background: currentColor;
+    }
+
+    .menu-icon {
+        position: relative;
+    }
+
+    .menu-icon::before,
+    .menu-icon::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+
+    .menu-icon::before {
+        top: -7px;
+    }
+
+    .menu-icon::after {
+        top: 7px;
+    }
+
+    #mobile-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+    }
+
+    #mobile-menu li {
+        padding: .4rem
+    }
+
+    #mobile-menu.is-open {
+        display: block !important;
+        position: static !important;
+        width: 100%;
+        box-shadow: none;
+        border: 0;
+    }
+
+    /* all levels */
+    #mobile-menu.is-open,
+    #mobile-menu.is-open ul {
+        flex-direction: column;
+    }
+
+    #mobile-menu.is-open li {
+        display: block;
+        width: 100%;
+    }
+
+
+    /* click area */
+    #mobile-menu ul .ui-menu-item-wrapper {
+        padding: 12px 16px;
+    }
+
+    #mobile-menu a {
+        color: #000
+    }
 }
 
 
@@ -1689,7 +1827,6 @@ meta tag width=device-width,initial-scale=1.0
     }
     #wrapper-site-header-image {
         width: 100%;
-        padding: .5rem
     }
 
     #wrapper-page.sidebar-right {
@@ -1771,8 +1908,8 @@ meta tag width=device-width,initial-scale=1.0
         right: 10px
     }
     #site-navigation-header {
-        position: absolute;
-        top: 50px;
+        /* position: absolute; */
+        top: 20px;
         right: 0;
     }
     a#site-name-link img {
@@ -1789,8 +1926,8 @@ meta tag width=device-width,initial-scale=1.0
 
     div#site-navigation-cms {
         display: initial;
+        z-index: 1000;
     }
-
 
     ul#navigation-root {
         width: 100%;
@@ -2072,19 +2209,12 @@ meta tag width=device-width,initial-scale=1.0
         top: 0;
         left: 0;
         width: 100%;
-        background-color: black;
         z-index: 999;
-    }
-    nav#site-navigation-mobile {
-        margin-top: 4px;
     }
     .menu-button .touch-button .navicon {
         font-size: 24px;
         top: 14px;
         color: #fff;
-    }
-    .mobile-buttons, .menu-button {
-        line-height: 1em
     }
     .mobile-menu-icon {
         margin: 5px 10px
@@ -2137,9 +2267,6 @@ meta tag width=device-width,initial-scale=1.0
     }
     .mobile-menu-icon {
         width: 24px;
-    }
-    .mobile-buttons {
-        margin-top: 5px
     }
     img#logo-storiesaround {
         width: 80px !important

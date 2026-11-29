@@ -33,27 +33,14 @@ $(document).ready(function () {
 
 	var limit_page_result = 10;
 
-	var menu = "#menu";
-	var position = {
-		my: "left top",
-		at: "left bottom"
-	};
-	$(menu).hide().menu({
-		position: position,
-		blur: function () {
-			$(this).menu("option", "position", position);
-		},
-		focus: function (e, ui) {
-			if ($(menu).get(0) !== $(ui).get(0).item.parent().get(0)) {
-				$(this).menu("option", "position", {
-					my: "left top",
-					at: "right top"
-				});
-			}
+	$("#menu").hide().menu({
+		position: {
+			my: "left top",
+			at: "left bottom"
 		}
 	});
 
-	$(menu).css("visibility", "visible").fadeIn(100).show();
+	$("#menu").css("visibility", "visible").fadeIn(50).show();
 
 	$(".datepicker").datepicker();
 	$(".slider").slider({
@@ -420,15 +407,88 @@ $(document).ready(function () {
 
 	setInterval(online, 60000);
 
-	$(window).resize(addMobileMenu());
+	addMobileMenu();
+	// $(window).on("resize", addMobileMenu);
 
-	$("#menutoggle").click(function () {
-		$(".flexnav").flexNav({
-			'animationSpeed': 0
-		});
-		//$("#nav-site-navigation-vertical").show();
-		$("#site-navigation-mobile").show();
-	});
+
+
+    const $mobileMenu = $("ul#mobile-menu");
+    const $toggle = $("#menu-toggle");
+
+	console.log("$toggle", $toggle);
+
+    // Initiera jQuery UI Menu
+    $mobileMenu.menu({
+        position: {
+            my: "left top",
+            at: "left bottom"
+        },
+
+        select: function (event, ui) {
+
+            // Navigera endast när menyvalet saknar undermeny
+            if (ui.item.children("ul").length === 0) {
+
+                const link = ui.item.find("a").attr("href");
+
+                if (link) {
+                    window.location.href = link;
+                }
+
+                closeMobileMenu();
+            }
+        }
+    });
+
+    // Öppna / stäng mobilmenyn
+    $toggle.on("click", function () {
+
+        const isOpen = $mobileMenu.hasClass("is-open");
+		console.log("menu click:", isOpen);
+
+        if (isOpen) {
+            closeMobileMenu();
+        } else {
+            openMobileMenu();
+        }
+
+    });
+
+    function openMobileMenu() {
+
+		console.log("open...:");
+
+        $mobileMenu.addClass("is-open");
+
+
+        $toggle.attr("aria-expanded", "true");
+
+    }
+
+    function closeMobileMenu() {
+
+        $mobileMenu.removeClass("is-open");
+
+        $toggle.attr("aria-expanded", "false");
+
+        $mobileMenu.menu("collapseAll", null, true);
+
+    }
+
+    // Stäng menyn om användaren klickar utanför
+    $(document).on("click", function (event) {
+
+        if (!$(event.target).closest("#wrapper-mobile-site-navigation").length) {
+            closeMobileMenu();
+        }
+
+    });
+
+
+
+
+
+	
 
 	$("#site-login-icon").click(function (event) {
 		event.preventDefault();
@@ -456,7 +516,7 @@ $(document).ready(function () {
 	});
 
 	// window resize
-	$(window).resize(function () {
+	$(window).on("resize", function () {
 
 		var $medias = $("#content-html iframe");
 		var $fluidEl = $("#content-html");
@@ -487,7 +547,7 @@ $(document).ready(function () {
 		//equalheight('div.grid-video');
 		equalheight('div.grid-cell');
 
-	}).resize();
+	}).trigger("resize");
 
 
 	if ($("#stories_equal_height").val() == 1) {
@@ -892,36 +952,29 @@ function inlineEdit(pages_id, users_id, role_cms, token) {
 function addMobileMenu() {
 	var w = document.documentElement.clientWidth || document.body.clientWidth;
 	var logged_in = document.querySelector("#user-toolbar");
-	if (w <= 1024) {
-		var cms_dir = $("#cms_dir").val();
-		var pages_id = $("#pages_id").val();
-		var role_cms = $("#role_cms").val();
-		var newdata = '<img class="mobile-menu-icon" src="' + cms_dir + '/content/favicon.png" id="site-icon">';
-		// newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_search.png" style="" id="search-site-icon">';
-		if (!logged_in) {
-			newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_login.png" id="site-login-icon">';
-		} else {
-			if (role_cms >= 5) {
-				newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_cogs.png" id="site-admin-icon">';
-			}
-			if (role_cms >= 3) {
-				newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_edit.png" id="site-edit-icon" data-id="' + pages_id + '">';
-				newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_inline_edit.png" id="site-inline-edit-icon" data-id="' + pages_id + '">';
-			}
-			newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_user.png" id="site-user-icon" data-id="' + pages_id + '">';
+	var cms_dir = $("#cms_dir").val();
+	var pages_id = $("#pages_id").val();
+	var role_cms = $("#role_cms").val();
+	var newdata = '<img class="mobile-menu-icon" src="' + cms_dir + '/content/favicon.png" id="site-icon">';
+	// newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_search.png" style="" id="search-site-icon">';
+	if (!logged_in) {
+		newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_login.png" id="site-login-icon">';
+	} else {
+		if (role_cms >= 5) {
+			newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_cogs.png" id="site-admin-icon">';
 		}
-
-		$(".mobile-buttons").append(newdata);
-		$("#site-navigation-mobile").addClass("flexnav");
-		$("#site-navigation-mobile").show();
-		$(".flexnav").flexNav({
-			'animationSpeed': 0
-		});
-
-		if (logged_in) {
-			$("#site-navigation-mobile-wrapper").css("margin-top", "40px");
-			$("#search_site").css("margin-top", "30px");
+		if (role_cms >= 3) {
+			newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_edit.png" id="site-edit-icon" data-id="' + pages_id + '">';
+			newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_inline_edit.png" id="site-inline-edit-icon" data-id="' + pages_id + '">';
 		}
+		newdata += '<img class="mobile-menu-icon" src="' + cms_dir + '/cms/css/images/icon_user.png" id="site-user-icon" data-id="' + pages_id + '">';
+	}
+
+	$("#site-navigation-mobile").show();
+
+	if (logged_in) {
+		$("#site-navigation-mobile-wrapper").css("margin-top", "40px");
+		$("#search_site").css("margin-top", "30px");
 	}
 }
 

@@ -2865,9 +2865,6 @@ meta tag width=device-width,initial-scale=1.0
         top: 14px;
         color: #fff;
     }
-    .mobile-buttons, .menu-button {
-        line-height: 1em
-    }
     .mobile-menu-icon {
         margin: 5px 10px
     }
@@ -2919,9 +2916,6 @@ meta tag width=device-width,initial-scale=1.0
     }
     .mobile-menu-icon {
         width: 24px;
-    }
-    .mobile-buttons {
-        margin-top: 5px
     }
     img#logo-storiesaround {
         width: 80px !important

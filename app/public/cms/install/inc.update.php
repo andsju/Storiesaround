@@ -26,6 +26,7 @@ $sqls_alter_add_column[] = array("tbl_name" => "pages", "col_name" => "title_hid
 $sqls_alter_add_column[] = array("tbl_name" => "pages", "col_name" => "story_link", "column_definition" => "tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '0:false, 1:true' AFTER `story_event_date`");
 // 1.8.0
 //20171201
+
 $sqls_alter_add_column[] = array("tbl_name" => "pages", "col_name" => "grid_active", "column_definition" => "tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '0:false, 1:true' AFTER `content_author`");
 $sqls_alter_add_column[] = array("tbl_name" => "pages", "col_name" => "grid_area", "column_definition" => "tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '0:above, 1:above next to, 2:below next to, 3:below' AFTER `grid_active`");
 $sqls_alter_add_column[] = array("tbl_name" => "pages", "col_name" => "grid_custom_classes", "column_definition" => "varchar(50) DEFAULT '' COMMENT 'custom css' AFTER `grid_area`");
@@ -146,7 +147,6 @@ $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "story_cs
 $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "stories_css_class");
 $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "stories_columns");
 
-
 $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "header_image");
 $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "header_caption");
 $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "header_caption_align");
@@ -156,6 +156,7 @@ $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "header_i
 $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "parallax_scroll");
 $sqls_alter_drop_column[] = array("tbl_name" => "pages", "col_name" => "stories_columns");
 
+$sqls[] = "ALTER TABLE `pages` ADD `header` VARCHAR(1000) NULL DEFAULT '' COMMENT 'header content' AFTER `tag`;";
 
 $sqls[] = "ALTER TABLE `calendar_categories`ENGINE=InnoDB, CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;";
 $sqls[] = "ALTER TABLE `calendar_categories_rights`ENGINE=InnoDB, CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;";

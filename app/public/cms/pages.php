@@ -135,7 +135,10 @@ if ($id == null && count($request_parts)) {
 
 $sample = false;
 
-$header = $arr ? json_decode($arr['header'], true) : array();
+$header = json_decode($arr['header'] ?? '', true);
+if (!is_array($header)) {
+    $header = array();
+}
 
 // get this page widgets
 $pages_widgets = new PagesWidgets();
