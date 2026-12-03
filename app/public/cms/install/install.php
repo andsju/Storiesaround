@@ -24,8 +24,10 @@ if(isset($_SESSION['site_id'])) {
 // css files
 //--------------------------------------------------
 $css_files = array(
-	'../css/layout.css', 
-	'../libraries/jquery-ui/jquery-ui.css' );
+	'../css/variables.css',
+	'../css/style.css', 
+	'../libraries/jquery-ui/jquery-ui.css',
+	 );
 
 
 // javascript files

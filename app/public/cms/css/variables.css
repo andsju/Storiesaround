@@ -1,0 +1,101 @@
+/* css variables 
+
+- base, overall main color (handle light / dark mode)
+- one ore more accent colors
+
+*/
+:root {
+
+    /* primary background color overall pale */
+    --base-color:          hsl(0, 0%, 96%);
+    --base-color-lighter:  hsl(0, 0%, 100%);
+    --base-color-darker:   hsl(0, 0%, 91%);
+    --base-color-darkest:  hsl(0, 0%, 80%);
+    --base-color-highlight: hsl(50, 100%, 50%);
+    --base-color-text:     hsl(0, 0%, 0%);
+    --base-color-text-filter: rgba(0, 0, 0, 0.2);
+    --base-color-text-highlight: hsl(0, 0%, 20%);
+    --base-color-text-complement: hsl(0, 0%, 40%);
+    --base-color-overlay: rgba(255,255,255,0.8);
+    --box-shadow: 0 0 10px hsl(0, 0%, 47%);
+    --border-color: hsl(0, 0%, 0%);
+
+    /* text links */
+    --link-color: hsl(210, 100%, 30%);
+
+    /* first accent color overall yellow/olive/green */
+    --accent-color-1:          hsl(63, 50%, 35%);
+    --accent-color-1-lighter:  hsl(63, 50%, 45%);
+    --accent-color-1-darker:   hsl(63, 50%, 25%);
+    --accent-color-1-darkest:  hsl(63, 50%, 15%);
+    --accent-color-1-transparent:   hsla(63, 50%, 45%, 0.9);
+    --accent-color-1-text: #fff;
+
+
+    /* second accent color overall green */
+    --accent-color-2:          hsl(60, 30%, 30%);
+    --accent-color-2-lighter:  hsl(60, 30%, 33%);
+    --accent-color-2-darker:   hsl(60, 30%, 27%);
+    --accent-color-2-darkest:  hsl(60, 30%, 20%);
+    --accent-color-2-transparent:   hsla(30, 60%, 60%, 0.9);
+    --accent-color-2-text: #fff;
+    
+    --font-body:    'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;    
+    --font-heading: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-table:   'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-mono:    monospace, sans-serif;
+    --font-serif:   Georgia, Garamond, Times, serif;
+
+    /* svg icons */
+    --svg: invert(0);
+    --svg-disabled: invert(.5);
+
+    /* semantic / functional colors */
+    --color-error:   hsl(0, 80%, 45%);
+    --color-success: hsl(120, 50%, 35%);
+    --color-foliage: hsl(120, 100%, 16%);
+    
+}
+
+base.color {
+    --base-color:          hsl(0, 0%, 13%);
+    --base-color-lighter:  hsl(0, 0%, 15%);
+    --base-color-darker:   hsl(0, 0%, 11%);
+    --base-color-darkest:  hsl(0, 0%, 8%);
+    --base-color-highlight: hsl(50, 100%, 50%);
+    --base-color-text:     hsl(0, 0%, 93%);
+    --base-color-text-filter: rgba(255, 255, 255, 0.2);
+    --base-color-text-highlight: hsl(0, 0%, 20%);
+    --base-color-text-complement: hsl(0, 0%, 67%);
+    --base-color-overlay: rgba(0,0,0,0.9);
+    --box-shadow: 0 0 5px hsl(0, 0%, 33%);
+    --border-color: hsl(0, 0%, 100%);
+
+    /* text links */
+    --link-color: hsl(210, 100%, 70%);
+
+    /* first accent color overall yellow/olive/green */
+    --accent-color-1:          hsl(63, 20%, 20%);
+    --accent-color-1-lighter:  hsl(63, 20%, 25%);
+    --accent-color-1-darker:   hsl(63, 20%, 15%);
+    --accent-color-1-darkest:  hsl(63, 20%, 10%);
+    --accent-color-1-transparent:   hsla(63, 20%, 25%, 0.9);
+    --accent-color-1-text: #fff;
+
+    /* second accent color overall orange */
+    --accent-color-2:          hsl(30, 10%, 25%);
+    --accent-color-2-lighter:  hsl(30, 10%, 30%);
+    --accent-color-2-darker:   hsl(30, 10%, 15%);
+    --accent-color-2-darkest:  hsl(30, 10%, 10%);
+    --accent-color-2-transparent:   hsla(30, 10%, 60%, 0.9);
+    --accent-color-2-text: #fff;
+
+    /* svg icons */
+    --svg: invert(1);
+    --svg-disabled: invert(.5);
+
+    /* semantic / functional colors */
+    --color-error:   hsl(0, 70%, 60%);
+    --color-success: hsl(120, 40%, 55%);
+    --color-foliage: hsl(120, 40%, 35%);
+}

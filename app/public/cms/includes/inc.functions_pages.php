@@ -340,7 +340,6 @@ function print_selection($div_id, $selection_area)
 function print_menu($pages, $id, $seo, $href, $open, $sample)
 {
     if(!$_SESSION['site_navigation_horizontal'] == 0) {
-        echo "\n".'<div id="site-navigation-root">';
             $html = '';
             if($_SESSION['site_navigation_horizontal'] == 1) {
                 $html = $pages->getPagesRoot(get_breadcrumb_path_array($id), $seo, 'pages.php');
@@ -355,14 +354,7 @@ function print_menu($pages, $id, $seo, $href, $open, $sample)
             
             }
             
-            
-            if($sample == true) {							
-                // ...
-                // $html .= get_sample_navigation_root($sample_data_templates);
-            }
-            
             echo $html;
-        echo "\n".'</div>';
     }
 }
 
@@ -684,7 +676,7 @@ function get_pages_tree_sitemap($id, $array_path, $seo, $href, $depth, $show_pag
     $rows = $pages->getPagesTreePublished($parent_id);
     if (count($rows)) {
         echo str_repeat("\t", $depth);
-        echo "<ul class=\"nav-tree\"  data-breakpoint=\"800\" >\n";
+        echo "<ul class=\"nav-tree\">\n";
 
         foreach ($rows as $row) {
             $class = "";
@@ -2596,7 +2588,7 @@ function print_grid($arr, $area)
 
 function print_mobile_menu($pages, $id, $seo, $href) 
 {       
-    echo '<div id="wrapper-mobile-site-navigation">';
+    echo '<div id="wrapper-site-navigation-mobile">';
         echo  '<button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">';
         echo '<span class="menu-icon"></span>';
         echo '</button>';

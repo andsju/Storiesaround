@@ -164,6 +164,7 @@ $css_files = array(
     CMS_DIR . '/cms/libraries/jquery-ui/jquery-ui.css',
     CMS_DIR . '/cms/libraries/jquery-colorbox/colorbox.css',
     CMS_DIR . '/cms/libraries/splide/splide.min.css',
+    CMS_DIR . '/cms/css/variables.css',
     CMS_DIR . '/cms/css/style.css'
 );
 
@@ -240,6 +241,7 @@ if ($arr['template'] == 6) {
 }
 
 $add_id_landing_page = $arr['landing_page'] == 0 ? "" : "landing-page";
+
 ?>
 
 <body id="<?php echo $add_id_landing_page; ?>">
@@ -247,10 +249,6 @@ $add_id_landing_page = $arr['landing_page'] == 0 ? "" : "landing-page";
     print_noscript($languages);
 
     ?>
-    <?php
-    print_mobile_menu($pages, $id, $seo, $href);
-    ?>
-
     <?php if ($users_id) { ?>
         <div id="wrapper-user">
             <div id="user-toolbar"><?php include 'includes/inc.site_active_user.php'; ?></div>
@@ -265,18 +263,49 @@ $add_id_landing_page = $arr['landing_page'] == 0 ? "" : "landing-page";
         <header id="site-header">
 
             <?php
-            if (!is_null($selection_area['header']) && strlen($selection_area['header'])) {
-                print_selection("selection-header-above", $selection_area['header']);
-            } else {
-                include_once_customfile('includes/inc.site_header.php', $arr, $languages);
-            }
+            // if (!is_null($selection_area['header']) && strlen($selection_area['header'])) {
+            //     print_selection("selection-header-above", $selection_area['header']);
+            // } else {
+            //     include_once_customfile('includes/inc.site_header.php', $arr, $languages);
+            // }
             ?>
 
-            <nav id="site-navigation-header">
+
+            <div id="wrapper-site-navigation">
+
+
+                <div id="site-navigation-cms">
+                    <?php if (!isset($_SESSION['users_id'])) { ?>
+                        <a aria-label="<?php echo translate("Login", "site_login", $languages); ?>" href="<?php echo CMS_DIR; ?>/cms/login.php"><i class="fas fa-sign-in-alt"></i></a>
+                    <?php } ?>
+                    <?php if(isset($_SESSION['site_domain_url'])) { ?>
+                        <a aria-label="<?php echo translate("Start", "site_start_page", $languages); ?>" href="<?php echo $_SESSION['site_domain_url']; ?>"><i class="fas fa-home"></i></a>
+                    <?php } ?>
+                </div>
+
                 <?php
-                print_menu($pages, $id, $seo, $href, $open, $sample);
+                print_mobile_menu($pages, $id, $seo, $href);
                 ?>
-            </nav>
+
+
+            </div>
+
+            <div id="site-navigation-identity">
+                <a id="site-name-link" href="<?php echo $_SESSION['site_domain_url']; ?>">
+                <div id="site-name"><?php echo $_SESSION['site_name']; ?></div>
+                </a>
+                <?php if(isset($_SESSION['site_slogan'])) { ?>
+                <div id="site-slogan-heading"><?php echo $_SESSION['site_slogan']; ?></div>
+                <?php } ?>
+            </div>
+
+
+            <?php
+                if ($arr['search_field_area'] == 1) {
+                    print_search_field_area_header($languages);
+                }
+            ?>
+
 
         </header>
     </div>
@@ -284,6 +313,14 @@ $add_id_landing_page = $arr['landing_page'] == 0 ? "" : "landing-page";
     <div id="wrapper-site-header-image">
         <?php include_once_customfile('includes/inc.site_header_image.php', $arr, $languages); ?>
     </div>
+
+    <nav id="site-navigation-top">
+        <?php
+        print_menu($pages, $id, $seo, $href, $open, $sample);
+        ?>
+    </nav>
+
+
     <?php
     if ($arr['search_field_area'] == 3) {
         print_search_field_area_page($languages);

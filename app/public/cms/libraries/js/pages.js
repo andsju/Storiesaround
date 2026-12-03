@@ -478,18 +478,14 @@ $(document).ready(function () {
     // Stäng menyn om användaren klickar utanför
     $(document).on("click", function (event) {
 
-        if (!$(event.target).closest("#wrapper-mobile-site-navigation").length) {
+        if (!$(event.target).closest("#wrapper-site-navigation-mobile").length) {
             closeMobileMenu();
         }
 
     });
 
-
-
-
-
+	$.ui.menu.prototype.delay = 0;
 	
-
 	$("#site-login-icon").click(function (event) {
 		event.preventDefault();
 		window.location.href = `${location.protocol}//${location.hostname}:${location.port}/cms/login.php`;
