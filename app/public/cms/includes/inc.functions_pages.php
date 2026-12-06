@@ -188,10 +188,10 @@ function set_plugin__values($id, $users_id, $plugin_settings)
                 foreach($plugin_action as $p) {
                     foreach($p as $key=>$value) {
                         switch ($key) {
-                            case 'sidebar';
+                            case 'sidebar':
                                 $plugin_settings["sidebar"] = $value;
                             break;
-                            case 'content';
+                            case 'content':
                                 $plugin_settings["content"] = $value;
                             break;
                         }

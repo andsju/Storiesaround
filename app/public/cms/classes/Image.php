@@ -66,12 +66,14 @@ class Image
      */
     public function image_ratio($image)
     {
-        if (list($w, $h) = getimagesize($image)) {
-            $ratio = round($h / $w, 3);
-            return $ratio;
-        } else {
+        $size = getimagesize($image);
+        if ($size === false || empty($size[0])) {
             return null;
         }
+
+        [$w, $h] = $size;
+
+        return round($h / $w, 3);
     }
 
 
@@ -92,8 +94,9 @@ class Image
      */
     public function image_resize($image, $dst, $width)
     {
-
-        if (!list($w, $h) = getimagesize($image)) return "Unsupported picture type!";
+        $size = getimagesize($image);
+        if ($size === false) return "Unsupported picture type!";
+        [$w, $h] = $size;
         if (!$type = $this->image_get_type($image)) return "Cant get filetype";
         
         switch ($type) {
@@ -186,8 +189,9 @@ class Image
      */
     public function image_resize_crop($image, $dst, $thumb_width, $thumb_height)
     {
-
-        if (!list($width, $height) = getimagesize($image)) return "Unsupported picture type!";
+        $size = getimagesize($image);
+        if ($size === false) return "Unsupported picture type!";
+        [$width, $height] = $size;
 
         if (!$type = $this->image_get_type($image)) return "Cant get filetype";
 
@@ -253,9 +257,11 @@ class Image
      */
     public function image_rotate($image, $degrees)
     {
-        if (!list($w, $h) = getimagesize($image)) {
+        $size = getimagesize($image);
+        if ($size === false) {
             return die("Unsupported picture type!");
         }
+        [$w, $h] = $size;
 
         // header('Content-type: image/jpeg');
         if (!$type = $this->image_get_type($image)) {
@@ -310,8 +316,8 @@ class Image
         }
 
         // clean up
-        imagedestroy($image_original);
-        imagedestroy($image_new);
+
+
     }
 
     /**
@@ -465,7 +471,7 @@ class Image
 
         }
 
-        imagedestroy($im);
+
     }
 
     /**
@@ -658,7 +664,9 @@ class Image
     {
         $image = new Image();
         if (is_file($_SERVER['DOCUMENT_ROOT'] . $path_and_filename)) {
-            if (!list($width, $height) = getimagesize($_SERVER['DOCUMENT_ROOT'] . $path_and_filename)) return "Unsupported picture type!";
+            $size = getimagesize($_SERVER['DOCUMENT_ROOT'] . $path_and_filename);
+            if ($size === false) return "Unsupported picture type!";
+            [$width, $height] = $size;
             return array($width, $height);
         }
     }

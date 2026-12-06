@@ -97,7 +97,7 @@ echo '</div>';
 	$type = filter_var(trim($_GET['type']), FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
 	function removeqsvar($url, $varname) {
-		list($urlpart, $qspart) = array_pad(explode('?', $url), 2, '');
+		[$urlpart, $qspart] = array_pad(explode('?', $url, 2), 2, '');
 		parse_str($qspart, $qsvars);
 		unset($qsvars[$varname]);
 		$newqs = http_build_query($qsvars);

@@ -59,7 +59,7 @@ include 'includes/inc.calendar_js.php';
 
     function removeqsvar($url, $varname)
     {
-        list($urlpart, $qspart) = array_pad(explode('?', $url), 2, '');
+        [$urlpart, $qspart] = array_pad(explode('?', $url, 2), 2, '');
         parse_str($qspart, $qsvars);
         unset($qsvars[$varname]);
         $newqs = http_build_query($qsvars);

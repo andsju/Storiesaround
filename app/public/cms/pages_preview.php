@@ -287,22 +287,22 @@ if($arr['plugins']) {
 				foreach($plugin_action as $p) {
 					foreach($p as $key=>$value) {
 						switch ($key) {
-							case 'header';
+							case 'header':
 								$plugin_header = $value;
 							break;
-							case 'left_sidebar';
+							case 'left_sidebar':
 								$plugin_left_sidebar = $value;
 							break;
-							case 'content';
+							case 'content':
 								$plugin_content = $value;
 							break;
-							case 'right_sidebar';
+							case 'right_sidebar':
 								$plugin_right_sidebar = $value;
 							break;
-							case 'footer';
+							case 'footer':
 								$plugin_footer = $value;
 							break;
-							case 'page';
+							case 'page':
 								$plugin_page = $value;
 							break;
 						}

@@ -119,7 +119,7 @@ $id = filter_var($id, FILTER_VALIDATE_INT) ? $id : 0;
                     <div class="container box_pages ui-black-white">
                         <p>Storiesaround version: <?php echo CMS_VERSION; ?></p>
                         <ul class="cms-version">
-                            <li>PHP 8.4</li>
+                            <li>PHP 8.5.13</li>
                             <li>jQuery 4.1.0</li>
                             <li>jQuery UI 1.14.2</li>
                             <li>tinyMCE 5.1.6</li>

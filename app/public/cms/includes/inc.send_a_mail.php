@@ -39,19 +39,19 @@ function send_a_mail($token, $to, $to_name, $from, $from_name, $subject, $body, 
 		
 		switch($_SESSION['site_mail_method']) {
 		
-			case '0';
+			case '0':
 				die();
 			break;
-			case '1';
+			case '1':
 				$mail->isMail();
 			break;
-			case '2';
+			case '2':
 				$mail->isSendMail();
 			break;
-			case '3';
+			case '3':
 				$mail->isQmail();
 			break;
-			case '4';
+			case '4':
 				$mail->IsSMTP();
 			break;
 			

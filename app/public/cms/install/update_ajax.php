@@ -201,8 +201,10 @@ if (isset($_POST['token'])){
 						$sql .= $create['Create Table'] . ';' . PHP_EOL;
 						fwrite( $f, $sql );
 				 
-						$rows = $db->query( 'SELECT * FROM `' . $table[0] . '`' );
-						$rows->setFetchMode( PDO::FETCH_ASSOC );
+						$rows = $db->query(
+							'SELECT * FROM `' . $table[0] . '`',
+							PDO::FETCH_ASSOC
+						);
 						foreach ( $rows as $row ) {
 							$row = array_map( function ( $value ) use ( $db ) {
 								return $value === null ? 'NULL' : $db->quote( $value );

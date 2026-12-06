@@ -774,7 +774,7 @@ if (isset($_POST['token'])) {
 						case 'transform':
 						break;
 						
-						case '';
+						case '':
 						break;
 						
 					}
@@ -1760,7 +1760,7 @@ if (isset($_POST['token'])) {
 				break;
 
 
-				case 'header_images';
+				case 'header_images':
 
 					$dir = '/content/uploads/header';
 									
