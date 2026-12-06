@@ -1,7 +1,7 @@
 # Storiesaround
 Storiesaround is a Content Management System
 
-License GPL3
+License cleGPL3
 
 HTML5, PHP, MySQL || MariaDB
 
