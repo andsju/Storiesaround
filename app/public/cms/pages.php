@@ -278,7 +278,7 @@ $add_id_landing_page = $arr['landing_page'] == 0 ? "" : "landing-page";
                     <?php if (!isset($_SESSION['users_id'])) { ?>
                         <a aria-label="<?php echo translate("Login", "site_login", $languages); ?>" href="<?php echo CMS_DIR; ?>/cms/login.php"><i class="fas fa-sign-in-alt"></i></a>
                     <?php } ?>
-                    <?php if(isset($_SESSION['site_domain_url'])) { ?>
+                    <?php if(isset($_SESSION['site_domain_url']) && !isset($_SESSION['users_id'])) { ?>
                         <a aria-label="<?php echo translate("Start", "site_start_page", $languages); ?>" href="<?php echo $_SESSION['site_domain_url']; ?>"><i class="fas fa-home"></i></a>
                     <?php } ?>
                 </div>

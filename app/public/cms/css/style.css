@@ -50,8 +50,8 @@ div#page404 {
     top: 0;
     left: 0;
     z-index: 999;
-    color: var(--base-color-lighter);
-    background-color: var(--base-color-text);
+    color: var(--base-color-constant-text);
+    background-color: var(--base-color-constant);
 }
 
 #wrapper-site-header {
@@ -235,7 +235,6 @@ a#site-name-link:hover {
     background-color: var(--base-color-lighter);
     border: 1px solid var(--base-color-lighter);
 }
-
 
 
 
@@ -1014,7 +1013,16 @@ nav#site-navigation-top #nav-site-navigation-vertical {
 }
 
 
+/* Tredje och efterföljande nivåer – till höger */
+#menu ul ul {
+    position: absolute;
+    top: 0;
+    left: 100% !important;
+}
 
+ul#menu .ui-menu-icons .ui-menu-item-wrapper {
+    padding-left:0 !important
+}
 
 .border {
     border: 1px solid var(--base-color-text-complement)
@@ -1221,7 +1229,7 @@ ul#user_navigation a {
     padding: 0.2rem;
     color: var(--base-color-lighter);
     text-decoration: none;
-    border: 1px solid var(--base-color-text);
+    border: 1px solid transparent;
 }
 
 ul#user_navigation a:hover {
@@ -1239,11 +1247,13 @@ li.dropdown ul {
 }
 
 li.dropdown ul li {
-    background: var(--base-color-text);
+    /* background: var(--base-color-text); */
     width: 100%;
     clear: both;
     padding: 0;
-    margin: 0
+    margin: 0;
+    color: var(--base-color-constant-text);
+    background-color: var(--base-color-constant);
 }
 
 li.dropdown ul li a {
@@ -1441,6 +1451,9 @@ meta tag width=device-width,initial-scale=1.0
         padding: 0
     }
 
+
+
+
     #mobile-menu li {
         padding: .4rem
     }
@@ -1465,9 +1478,18 @@ meta tag width=device-width,initial-scale=1.0
         width: 100%;
     }
 
-
     #mobile-menu a {
         color: var(--base-color-text)
+    }
+
+    #mobile-menu li.ui-menu-item:hover > a {
+        background-color: var(--base-color-lighter); 
+    }    
+
+    #mobile-menu .ui-menu-item-wrapper:hover,
+    #mobile-menu .ui-menu-item-wrapper.ui-state-active {
+        background-color: var(--base-color-lighter) !important;
+        background-image: none !important;
     }
 
     nav#site-navigation-mobile {
@@ -1479,6 +1501,26 @@ meta tag width=device-width,initial-scale=1.0
         width: stretch;
     }
 
+    /* Förhindra att elementet krymper eller hoppar vid hover */
+    #mobile-menu .ui-menu-item-wrapper, #menu .ui-menu-item-wrapper {
+        border: 0px solid transparent !important; /* Fast ramstorlek */
+        margin: 0 !important;
+        transition: background-color 0s !important; /* Animera bara färgen, inte allt */
+    }
+
+    #mobile-menu .ui-menu-item-wrapper:hover,
+    #menu .ui-menu-item-wrapper:hover,
+    #mobile-menu .ui-menu-item-wrapper.ui-state-active,
+    #mobile .ui-menu-item-wrapper.ui-state-active {
+        border: 0px solid transparent !important; /* Samma som ovan */
+        margin: 0 !important;
+    }
+
+#mobile-menu li.ui-menu-item > ul {
+    margin-top: 2px !important;
+    padding-left: 8px; /* Valfritt: förskjuter undermenyn åt höger */
+    border-top: 1px solid transparent;
+}
 
     /* top 
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -1511,8 +1553,6 @@ meta tag width=device-width,initial-scale=1.0
         padding: .5rem;
         z-index: 1000;
     }
-
-
 
 
     /* header 
@@ -1712,13 +1752,13 @@ meta tag width=device-width,initial-scale=1.0
         height: auto;
     }
 
-    div.login_form table {
+    div#login_form table {
         width: 100%;
         margin: 0 20px;
     }
 
-    div.login_form th,
-    div.login_form td {
+    div#login_form th,
+    div#login_form td {
         display: block;
         padding: 5px
     }
@@ -2150,9 +2190,9 @@ meta tag width=device-width,initial-scale=1.0
         top: 0;
         left: 0;
         z-index: 999;
-        color: var(--base-color-lighter);
-        background-color: var(--base-color-text);
-    }
+        color: var(--base-color-constant-text);
+        background-color: var(--base-color-constant);
+   }
 
     #wrapper-site-header-image {
         width: 1024px;
@@ -2423,8 +2463,6 @@ meta tag width=device-width,initial-scale=1.0
         top: 0;
         left: 0;
         z-index: 999;
-        color: var(--base-color-lighter);
-        background-color: var(--base-color-text);
     }
 
     #wrapper-site-header,

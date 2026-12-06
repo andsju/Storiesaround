@@ -383,7 +383,7 @@ $(document).ready(function () {
 		reposition: false,
 		iframe: true,
 		transition: "none",
-		onClosed: function () {}
+		onClosed: function () { }
 	});
 
 	$('#themes_preview').change(function () {
@@ -412,80 +412,80 @@ $(document).ready(function () {
 
 
 
-    const $mobileMenu = $("ul#mobile-menu");
-    const $toggle = $("#menu-toggle");
+	const $mobileMenu = $("ul#mobile-menu");
+	const $toggle = $("#menu-toggle");
 
 	console.log("$toggle", $toggle);
 
-    // Initiera jQuery UI Menu
-    $mobileMenu.menu({
-        position: {
-            my: "left top",
-            at: "left bottom"
-        },
+	// Initiera jQuery UI Menu
+	$mobileMenu.menu({
+		position: {
+			my: "left top",
+			at: "left bottom"
+		},
 
-        select: function (event, ui) {
+		select: function (event, ui) {
 
-            // Navigera endast när menyvalet saknar undermeny
-            if (ui.item.children("ul").length === 0) {
+			// Navigera endast när menyvalet saknar undermeny
+			if (ui.item.children("ul").length === 0) {
 
-                const link = ui.item.find("a").attr("href");
+				const link = ui.item.find("a").attr("href");
 
-                if (link) {
-                    window.location.href = link;
-                }
+				if (link) {
+					window.location.href = link;
+				}
 
-                closeMobileMenu();
-            }
-        }
-    });
+				closeMobileMenu();
+			}
+		}
+	});
 
-    // Öppna / stäng mobilmenyn
-    $toggle.on("click", function () {
+	// Öppna / stäng mobilmenyn
+	$toggle.on("click", function () {
 
-        const isOpen = $mobileMenu.hasClass("is-open");
+		const isOpen = $mobileMenu.hasClass("is-open");
 		console.log("menu click:", isOpen);
 
-        if (isOpen) {
-            closeMobileMenu();
-        } else {
-            openMobileMenu();
-        }
+		if (isOpen) {
+			closeMobileMenu();
+		} else {
+			openMobileMenu();
+		}
 
-    });
+	});
 
-    function openMobileMenu() {
+	function openMobileMenu() {
 
 		console.log("open...:");
 
-        $mobileMenu.addClass("is-open");
+		$mobileMenu.addClass("is-open");
 
 
-        $toggle.attr("aria-expanded", "true");
+		$toggle.attr("aria-expanded", "true");
 
-    }
+	}
 
-    function closeMobileMenu() {
+	function closeMobileMenu() {
 
-        $mobileMenu.removeClass("is-open");
+		$mobileMenu.removeClass("is-open");
 
-        $toggle.attr("aria-expanded", "false");
+		$toggle.attr("aria-expanded", "false");
 
-        $mobileMenu.menu("collapseAll", null, true);
+		$mobileMenu.menu("collapseAll", null, true);
 
-    }
+	}
 
-    // Stäng menyn om användaren klickar utanför
-    $(document).on("click", function (event) {
+	// Stäng menyn om användaren klickar utanför
+	$(document).on("click", function (event) {
 
-        if (!$(event.target).closest("#wrapper-site-navigation-mobile").length) {
-            closeMobileMenu();
-        }
+		if (!$(event.target).closest("#wrapper-site-navigation-mobile").length) {
+			closeMobileMenu();
+		}
 
-    });
+	});
 
-	$.ui.menu.prototype.delay = 0;
-	
+	// $.ui.menu.prototype.delay = 0;
+
 	$("#site-login-icon").click(function (event) {
 		event.preventDefault();
 		window.location.href = `${location.protocol}//${location.hostname}:${location.port}/cms/login.php`;
@@ -639,8 +639,8 @@ function searchPagesContent() {
 						$("#btn-site-search-page-more").show();
 					}
 					$("#pages_search_result_start").val(limit_start + 10);
-				}				
-				
+				}
+
 			});
 		}
 	}
@@ -795,122 +795,122 @@ function inlineEdit(pages_id, users_id, role_cms, token) {
 					toolbar: 'searchreplace undo redo | styleselect | bold italic | bullist numlist outdent indent | link image | save',
 					style_formats_merge: true,
 					style_formats: [{
-							title: 'Custom text',
-							items: [{
-									title: 'Horizont line shadowed <p>',
-									block: 'p',
-									classes: 'horizont-line'
-								},
-								{
-									title: 'FAQ question <p>',
-									block: 'p',
-									classes: 'faq-question'
-								},
-								{
-									title: 'FAQ answer <p>',
-									block: 'p',
-									classes: 'faq-answer'
-								},
-								{
-									title: 'Box shadowed<p>',
-									block: 'p',
-									classes: 'box-shadowed'
-								},
-								{
-									title: 'Box elevated<p>',
-									block: 'p',
-									classes: 'box-elevated'
-								},
-								{
-									title: 'Quote emphasize <p>',
-									block: 'p',
-									classes: 'quote-emphasize'
-								},
-								{
-									title: 'Read more <span>',
-									inline: 'span',
-									classes: 'read-more'
-								},
-								{
-									title: 'Highlight <span>',
-									inline: 'span',
-									classes: 'highlight-word'
-								},
-								{
-									title: 'Bigger <span>',
-									inline: 'span',
-									classes: 'text-bigger'
-								},
-								{
-									title: 'Smaller <span>',
-									inline: 'span',
-									classes: 'text-smaller'
-								},
-								{
-									title: 'SMALL CAPS <span>',
-									inline: 'span',
-									classes: 'small-caps'
-								},
-								{
-									title: 'Button look-alike',
-									selector: 'a',
-									classes: 'link-look-alike-button'
-								}
-							]
+						title: 'Custom text',
+						items: [{
+							title: 'Horizont line shadowed <p>',
+							block: 'p',
+							classes: 'horizont-line'
 						},
 						{
-							title: 'Image',
-							items: [{
-									title: 'align left 33%',
-									selector: 'img',
-									styles: {
-										'width': '33%',
-										'height': 'auto',
-										'float': 'left',
-										'margin': '0 10px 0 0'
-									}
-								},
-								{
-									title: 'align left 50%',
-									selector: 'img',
-									styles: {
-										'width': '50%',
-										'height': 'auto',
-										'float': 'left',
-										'margin': '0 10px 0 0'
-									}
-								},
-								{
-									title: 'align rigth 33%',
-									selector: 'img',
-									styles: {
-										'width': '33%',
-										'float': 'right',
-										'height': 'auto',
-										'margin': '0 0 0 10px'
-									}
-								},
-								{
-									title: 'align rigth 50%',
-									selector: 'img',
-									styles: {
-										'width': '50%',
-										'float': 'right',
-										'height': 'auto',
-										'margin': '0 0 0  10px'
-									}
-								},
-								{
-									title: '100%',
-									selector: 'img',
-									styles: {
-										'width': '100%',
-										'height': 'auto',
-										'margin': '10px 0'
-									}
-								}
-							]
+							title: 'FAQ question <p>',
+							block: 'p',
+							classes: 'faq-question'
 						},
+						{
+							title: 'FAQ answer <p>',
+							block: 'p',
+							classes: 'faq-answer'
+						},
+						{
+							title: 'Box shadowed<p>',
+							block: 'p',
+							classes: 'box-shadowed'
+						},
+						{
+							title: 'Box elevated<p>',
+							block: 'p',
+							classes: 'box-elevated'
+						},
+						{
+							title: 'Quote emphasize <p>',
+							block: 'p',
+							classes: 'quote-emphasize'
+						},
+						{
+							title: 'Read more <span>',
+							inline: 'span',
+							classes: 'read-more'
+						},
+						{
+							title: 'Highlight <span>',
+							inline: 'span',
+							classes: 'highlight-word'
+						},
+						{
+							title: 'Bigger <span>',
+							inline: 'span',
+							classes: 'text-bigger'
+						},
+						{
+							title: 'Smaller <span>',
+							inline: 'span',
+							classes: 'text-smaller'
+						},
+						{
+							title: 'SMALL CAPS <span>',
+							inline: 'span',
+							classes: 'small-caps'
+						},
+						{
+							title: 'Button look-alike',
+							selector: 'a',
+							classes: 'link-look-alike-button'
+						}
+						]
+					},
+					{
+						title: 'Image',
+						items: [{
+							title: 'align left 33%',
+							selector: 'img',
+							styles: {
+								'width': '33%',
+								'height': 'auto',
+								'float': 'left',
+								'margin': '0 10px 0 0'
+							}
+						},
+						{
+							title: 'align left 50%',
+							selector: 'img',
+							styles: {
+								'width': '50%',
+								'height': 'auto',
+								'float': 'left',
+								'margin': '0 10px 0 0'
+							}
+						},
+						{
+							title: 'align rigth 33%',
+							selector: 'img',
+							styles: {
+								'width': '33%',
+								'float': 'right',
+								'height': 'auto',
+								'margin': '0 0 0 10px'
+							}
+						},
+						{
+							title: 'align rigth 50%',
+							selector: 'img',
+							styles: {
+								'width': '50%',
+								'float': 'right',
+								'height': 'auto',
+								'margin': '0 0 0  10px'
+							}
+						},
+						{
+							title: '100%',
+							selector: 'img',
+							styles: {
+								'width': '100%',
+								'height': 'auto',
+								'margin': '10px 0'
+							}
+						}
+						]
+					},
 
 					],
 					save_enablewhendirty: true,
@@ -998,7 +998,7 @@ function online() {
 		type: 'POST',
 		url: cms_dir + '/cms/online_ajax.php',
 		data: "action=" + action + "&token=" + token,
-		success: function (newdata) {},
+		success: function (newdata) { },
 	});
 }
 
@@ -1167,7 +1167,7 @@ window.addEventListener('load', (event) => {
 
 // function to fade images
 function fadeSlideshowCycleImages() {
-	
+
 	// check if ready
 	if (swapSlideshowCycleImagesStart === false) {
 		return;

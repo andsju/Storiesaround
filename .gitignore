@@ -49,3 +49,4 @@ app/public/log/*
 _docs/
 _tmp/
 .idea/
+tools/

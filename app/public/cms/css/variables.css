@@ -7,18 +7,24 @@
 :root {
 
     /* primary background color overall pale */
-    --base-color:          hsl(0, 0%, 96%);
-    --base-color-lighter:  hsl(0, 0%, 100%);
-    --base-color-darker:   hsl(0, 0%, 91%);
-    --base-color-darkest:  hsl(0, 0%, 80%);
-    --base-color-highlight: hsl(50, 100%, 50%);
-    --base-color-text:     hsl(0, 0%, 0%);
-    --base-color-text-filter: rgba(0, 0, 0, 0.2);
-    --base-color-text-highlight: hsl(0, 0%, 20%);
-    --base-color-text-complement: hsl(0, 0%, 40%);
-    --base-color-overlay: rgba(255,255,255,0.8);
-    --box-shadow: 0 0 10px hsl(0, 0%, 47%);
-    --border-color: hsl(0, 0%, 0%);
+    --base-color:                 hsl(35, 15%, 95%);
+    --base-color-lighter:         hsl(38, 25%, 99%);
+    --base-color-darker:          hsl(33, 12%, 90%);
+    --base-color-darkest:         hsl(30, 10%, 80%);
+
+    --base-color-highlight:       hsl(45, 95%, 52%);
+
+    --base-color-text:            hsl(28, 12%, 12%);
+    --base-color-text-filter:     hsla(28, 15%, 15%, 0.2);
+    --base-color-text-highlight:  hsl(28, 10%, 20%);
+    --base-color-text-complement: hsl(30, 8%, 40%);
+
+    --base-color-constant:        hsl(20, 5%, 50%);
+    --base-color-constant-text:   hsl(30, 5%, 10%);
+
+    --base-color-overlay:         hsla(35, 20%, 96%, 0.85);
+    --box-shadow:                 0 0 10px hsla(28, 10%, 35%, 0.25);
+    --border-color:               hsl(28, 12%, 15%);
 
     /* text links */
     --link-color: hsl(210, 100%, 30%);
@@ -57,19 +63,27 @@
     
 }
 
-base.color {
-    --base-color:          hsl(0, 0%, 13%);
-    --base-color-lighter:  hsl(0, 0%, 15%);
-    --base-color-darker:   hsl(0, 0%, 11%);
-    --base-color-darkest:  hsl(0, 0%, 8%);
-    --base-color-highlight: hsl(50, 100%, 50%);
-    --base-color-text:     hsl(0, 0%, 93%);
-    --base-color-text-filter: rgba(255, 255, 255, 0.2);
-    --base-color-text-highlight: hsl(0, 0%, 20%);
-    --base-color-text-complement: hsl(0, 0%, 67%);
-    --base-color-overlay: rgba(0,0,0,0.9);
-    --box-shadow: 0 0 5px hsl(0, 0%, 33%);
-    --border-color: hsl(0, 0%, 100%);
+dark.mode {
+
+    --base-color:                 hsl(28, 7%, 15%);
+    --base-color-lighter:         hsl(30, 7%, 20%);
+    --base-color-darker:          hsl(26, 8%, 10%);
+    --base-color-darkest:         hsl(25, 10%, 6%);
+
+    --base-color-highlight:       hsl(45, 95%, 52%);
+
+    --base-color-text:            hsl(35, 15%, 92%);
+    --base-color-text-filter:     hsla(35, 20%, 90%, 0.2);
+    --base-color-text-highlight:  hsl(28, 10%, 15%);
+    --base-color-text-complement: hsl(32, 8%, 67%);
+
+    --base-color-constant:        hsl(20, 5%, 50%);
+    --base-color-constant-text:   hsl(30, 5%, 10%);
+
+    --base-color-overlay:         hsla(25, 15%, 5%, 0.9);
+    --box-shadow:                 0 0 5px hsl(25, 10%, 4%);
+    --border-color:               hsl(35, 12%, 88%);
+
 
     /* text links */
     --link-color: hsl(210, 100%, 70%);
