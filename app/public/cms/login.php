@@ -16,12 +16,13 @@ $prevent_login_tries = false;
 
 // css files
 $css_files = array(
-	CMS_DIR.'/cms/css/normalize.css', 
 	CMS_DIR.'/cms/libraries/jquery-ui/jquery-ui.css', 
 	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css',
-    CMS_DIR . '/cms/css/variables.css',
-    CMS_DIR . '/cms/css/style.css'
-
+	CMS_DIR.'/cms/libraries/fileuploader/fileuploader.css',
+	CMS_DIR.'/cms/libraries/datatables/datatables.min.css',
+	CMS_DIR.'/cms/libraries/splide/splide.min.css',
+	CMS_DIR.'/cms/css/variables.css',
+	CMS_DIR.'/cms/css/style.css'
 );
 
 // add css theme

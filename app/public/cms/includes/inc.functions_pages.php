@@ -2361,7 +2361,7 @@ function get_grid_edit($pages_id, $grid_active, $grid_content, $grid_custom_clas
 
         $grid_image_y = (int)$grid_data['grid-image-y'];
         $adjustSelectList = get_select_number(array(0,10,20,30,40,50,60,70,80,90,100), $grid_image_y, "grid-image-y", "", "");
-        $class_select = '<a class="colorbox_grid_class" href="pages_css.php?token='. $_SESSION['token'].'&pages_id='.$pages_id.'&return=false">&nbsp;<i class="fas fa-question-circle"></i></a>';
+        $class_select = '';
     
         $html_grid_cell_form .= '<div class="grid-form hidden">';
         $html_grid_cell_form .= '<div class="grid-settings"><p>Image</p><input type="text" name="grid-image" maxlength="255" value="'.$grid_data['grid-image'].'"></div>';

@@ -159,13 +159,14 @@ $meta_additional = (is_string($arr['meta_additional']) && strlen($arr['meta_addi
 $description = $arr['story_content'];
 $og_properties = get_og_meta($pages, $protocol, $url, $page_title_body, $description, $arr, $id);
 
-// css files, loaded in header.inc.php
 $css_files = array(
-    CMS_DIR . '/cms/libraries/jquery-ui/jquery-ui.css',
-    CMS_DIR . '/cms/libraries/jquery-colorbox/colorbox.css',
-    CMS_DIR . '/cms/libraries/splide/splide.min.css',
-    CMS_DIR . '/cms/css/variables.css',
-    CMS_DIR . '/cms/css/style.css'
+	CMS_DIR.'/cms/libraries/jquery-ui/jquery-ui.css', 
+	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css',
+	CMS_DIR.'/cms/libraries/fileuploader/fileuploader.css',
+	CMS_DIR.'/cms/libraries/datatables/datatables.min.css',
+	CMS_DIR.'/cms/libraries/splide/splide.min.css',
+    CMS_DIR.'/cms/css/variables.css',
+	CMS_DIR.'/cms/css/style.css'
 );
 
 $css_files = add_css_themes($css_files);

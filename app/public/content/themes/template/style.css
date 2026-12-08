@@ -69,3 +69,44 @@
 
 /* typos
 ------------------------- */
+
+
+@media (min-width: 1280px) {
+    /* ------------------------ Navigation ------------------------- */
+    nav#site-navigation-top {
+        width: 1280px;
+    }
+
+    div#site-search-page {
+        width: 1280px;
+    }
+
+    /* ------------------------ Sidans yttre layout ------------------------- */
+    #wrapper-page {
+        width: 1280px;
+    }
+
+    #wrapper-top {
+        width: 1280px;
+    }
+
+    #wrapper-bottom,
+    #wrapper-site-footer {
+        width: 1280px;
+    }
+
+    /* ------------------------ Sidhuvud ------------------------- */
+    #wrapper-site-header,
+    #wrapper-site-header-image {
+        width: 1280px;
+    }
+
+    #site-header-image {
+        height: 320px;
+    }
+
+    div#site-search-page {
+        width: 1280px;
+    }
+
+}

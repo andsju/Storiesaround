@@ -53,14 +53,13 @@ $arr = $pages->getPagesEditContent($id);
 // wysiwyg editor
 $wysiwyg_editor = isset($_SESSION['site_wysiwyg']) ? get_editor_settings($editors, $_SESSION['site_wysiwyg']) :  null;
 
-// css files
 $css_files = array(
-	CMS_DIR . '/cms/css/normalize.css',
-	CMS_DIR . '/cms/libraries/jquery-ui/jquery-ui.css',
-	CMS_DIR . '/cms/css/style_edit.css',
-	CMS_DIR . '/cms/libraries/jquery-colorbox/colorbox.css',
-	CMS_DIR . '/cms/libraries/datatables/datatables.min.css',
-	CMS_DIR.'/cms/libraries/splide/splide.min.css' 
+	CMS_DIR.'/cms/libraries/jquery-ui/jquery-ui.css', 
+	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css',
+	CMS_DIR.'/cms/libraries/fileuploader/fileuploader.css',
+	CMS_DIR.'/cms/libraries/datatables/datatables.min.css',
+	CMS_DIR.'/cms/libraries/splide/splide.min.css',
+	CMS_DIR.'/cms/css/style_edit.css'
 );
 
 // css files... add css jquery-ui theme
@@ -4780,7 +4779,6 @@ if (is_array($check_edit)) {
 			<div>
 				Custom CSS class (grid wrapper)<br>
 				<input type="text" name="grid_custom_classes" id="grid_custom_classes" size="30" id="grid-class" value="<?php echo $arr['grid_custom_classes'] ?>">
-				<a class="colorbox_grid_class" href="pages_css.php?token=<?php echo $_SESSION['token']; ?>&pages_id=<?php echo $_GET['id']; ?>&return=true"><i class="far fa-question-circle"></i></a>
 			</div>
 
 			<div style="margin:20px 0;">

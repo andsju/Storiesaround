@@ -9,13 +9,14 @@ $prevent_login_tries = false;
 
 
 
-// css files
 $css_files = array(
-	CMS_DIR.'/cms/css/normalize.css', 
 	CMS_DIR.'/cms/libraries/jquery-ui/jquery-ui.css', 
-	CMS_DIR.'/cms/css/layout.css', 
-	CMS_DIR.'/cms/css/pages_edit.css', 
-	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css'
+	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css',
+	CMS_DIR.'/cms/libraries/fileuploader/fileuploader.css',
+	CMS_DIR.'/cms/libraries/datatables/datatables.min.css',
+	CMS_DIR.'/cms/libraries/splide/splide.min.css',
+	CMS_DIR.'/cms/css/variables.css',
+	CMS_DIR.'/cms/css/style.css'
 );
 
 // css files... add css jquery-ui theme
@@ -43,7 +44,7 @@ $js_files = array(
 
 // include header
 $page_title = "Password...";
-$body_style = "width:460px;margin:0 auto;";
+$body_style = "";
 require 'includes/inc.header_minimal.php';
 
 ?>

@@ -27,16 +27,14 @@ foreach($rows_widgets as $rows_widget) {
 	}
 }
 
-
-
-
-// css files, loaded in header.inc.php
-//--------------------------------------------------
 $css_files = array(
-	CMS_DIR.'/cms/css/layout.css', 
 	CMS_DIR.'/cms/libraries/jquery-ui/jquery-ui.css', 
 	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css',
-	CMS_DIR.'/cms/libraries/splide/splide.min.css' );
+	CMS_DIR.'/cms/libraries/fileuploader/fileuploader.css',
+	CMS_DIR.'/cms/libraries/datatables/datatables.min.css',
+	CMS_DIR.'/cms/libraries/splide/splide.min.css',
+	CMS_DIR.'/cms/css/style_edit.css'
+);
 
 // add required widgets css
 if(is_array($widgets_css)) {	

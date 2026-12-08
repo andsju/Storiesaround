@@ -10,15 +10,13 @@ if (!isset($_SESSION['site_id'])) {
     exit;
 }
 
-// css files, loaded in header.inc.php
-//--------------------------------------------------
 $css_files = array(
-    CMS_DIR . '/cms/css/layout.css',
-    CMS_DIR . '/cms/css/pages_edit.css',
-    CMS_DIR . '/cms/libraries/jquery-ui/jquery-ui.css',
-    CMS_DIR . '/cms/libraries/jquery-ui/jquery-ui.css',
-    CMS_DIR . '/cms/libraries/jquery-colorbox/colorbox.css',
-    CMS_DIR . '/cms/libraries/jquery-datatables/style.css'
+	CMS_DIR.'/cms/libraries/jquery-ui/jquery-ui.css', 
+	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css',
+	CMS_DIR.'/cms/libraries/fileuploader/fileuploader.css',
+	CMS_DIR.'/cms/libraries/datatables/datatables.min.css',
+	CMS_DIR.'/cms/libraries/splide/splide.min.css',
+	CMS_DIR.'/cms/css/style_edit.css'
 );
 
 // include header

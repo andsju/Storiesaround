@@ -231,14 +231,14 @@ $page_title = "Edit default group";
 $meta_author = $meta_keywords = $meta_description = $meta_robots = $meta_robots = null;
 
 
-// css files
-//--------------------------------------------------
 $css_files = array(
-	CMS_DIR.'/cms/css/layout.css', 
-	CMS_DIR.'/cms/css/pages_edit.css',
 	CMS_DIR.'/cms/libraries/jquery-ui/jquery-ui.css', 
-	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css' );
-
+	CMS_DIR.'/cms/libraries/jquery-colorbox/colorbox.css',
+	CMS_DIR.'/cms/libraries/fileuploader/fileuploader.css',
+	CMS_DIR.'/cms/libraries/datatables/datatables.min.css',
+	CMS_DIR.'/cms/libraries/splide/splide.min.css',
+	CMS_DIR.'/cms/css/style_edit.css'
+);
 
 $body_style = "";
 	
