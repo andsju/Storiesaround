@@ -176,6 +176,20 @@ JQuery UI och tredjepartsanpassningar
     background: var(--base-color-darker) !important;
 }
 
+.ui-autocomplete .ui-menu-item-wrapper {
+    background: var(--base-color-darker);
+    color: var(--base-color-text);
+}
+
+.ui-autocomplete {
+    border: 2px solid var(--base-color-lighter);
+    padding: .5rem
+}
+
+.ui-autocomplete * {
+    padding: .2rem 0;
+}
+
 #mobile-menu .ui-state-active {
     background: initial !important;
 }
@@ -476,7 +490,6 @@ nav#site-navigation-top #menu ul {
     top: 100%;
     left: 0;
     z-index: 1000;
-    width: 200px;
 }
 
 nav#site-navigation-top #menu ul li {
@@ -1086,6 +1099,30 @@ div#content-html table td p {
     padding: 0;
 }
 
+/* tinyMCE content html table render */
+article {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto; /* Ger en scrollbar om innehållet ändå är för brett */
+}
+
+#content-html table {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+#content-html table td, 
+#content-html table th {
+    width: auto !important;
+    max-width: 100%;
+    word-break: break-word;
+}
+
+#content-html table img {
+    width: auto !important;
+    max-width: 100% !important;
+}
 
 
 
